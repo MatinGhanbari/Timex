@@ -569,7 +569,7 @@ var select = document.getElementById('month-select');
 select.innerHTML = '';
 var cycleInfo = getCycleInfo();
 
-for (var i = 0; i < 6; i++) {
+for (var i = 5; i >= 0; i--) {
 var mIdx = cycleInfo.monthNum - 1 - i;
 var y = cycleInfo.year;
 if (mIdx < 0) {
@@ -589,7 +589,7 @@ var keyToSelect = selectedMonthKey || cycleInfo.monthKey;
 if (keyToSelect) {
 select.value = keyToSelect;
 if (!select.value && select.options.length > 0) {
-select.value = select.options[0].value;
+select.value = select.options[select.options.length - 1].value;
 }
 }
 }
