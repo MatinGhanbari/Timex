@@ -49,7 +49,7 @@ Most time-tracking tools require paid subscriptions, server maintenance, or comp
 
 ### Step 1: Clone the Repository
 ```bash
-git clone https://github.com/YOUR_USERNAME/worklog-pro.git
+git clone https://github.com/Akanaanpoor/Timex.git
 cd worklog-pro
 ```
 
