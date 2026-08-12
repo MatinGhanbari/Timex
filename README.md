@@ -11,23 +11,23 @@
 
 ## 🌟 Why WORKLOG PRO?
 
-Most time-tracking tools require paid subscriptions, server maintenance, or complex databases. **WORKLOG PRO** runs completely **FREE** on Cloudflare’s Edge network!
+Most time-tracking tools require paid subscriptions, ongoing server maintenance, or complex relational databases. **WORKLOG PRO** runs completely **FREE** on Cloudflare’s global Edge network!
 
-- 💸 **0$ Server Cost:** Runs 100% on Cloudflare Workers & KV free tier (No VPS or dedicated server needed).
-- 📱 **Native Telegram Mini App UI:** Fits seamlessly inside Telegram with Haptic Feedback support.
-- ⚡ **Ultra-Fast & Serverless:** Single-file architecture deployed globally on Cloudflare’s edge network.
+- 💸 **0$ Infrastructure Cost:** Runs 100% on Cloudflare Workers & KV free tiers (No VPS or dedicated server needed).
+- 📱 **Native Telegram Mini App UI:** Fits seamlessly inside Telegram with Haptic Feedback & Audio Alarms.
+- ⚡ **Ultra-Fast & Serverless:** Single-file architecture (HTML/CSS/JS + REST API) deployed globally on Cloudflare’s edge.
 
 ---
 
 ## ✨ Key Features
 
-- ⏱️ **Live Session Timer:** One-tap Clock-In and Clock-Out with active time visualization.
-- 🎯 **Milestone Alarms:** Visual progress bar, in-app audio chime, and haptic feedback on target completion.
-- 📆 **Dual Calendar Support:** Full support for both **Jalali (Persian)** and **Gregorian** calendar systems.
-- ⚙️ **Custom Cycles & Timezones:** Set custom billing cycle start days (e.g., 1st of every month) and timezones (`Asia/Tehran`, `UTC`, `Europe/Berlin`, `America/New_York`, etc.).
-- 📊 **Direct Excel (.xlsx) Delivery:** Generate monthly work log spreadsheets with SheetJS and receive them directly in your Telegram chat via Telegram Bot API.
-- 📝 **Session Notes:** Attach optional work descriptions or task notes to any clocked session.
-- 🗑️ **Log Management:** Review monthly total work hours, delete individual entries, or clear entire monthly cycles.
+- ⏱️ **Live Work Timer:** One-tap Clock-In and Clock-Out with real-time active duration visualization.
+- 🔔 **Milestone Alarms:** Visual progress bar, in-app Web Audio chime, and native Telegram Haptic Feedback upon reaching target goals.
+- 📆 **Dual Calendar Support:** Full native support for both **Jalali (Persian)** and **Gregorian** calendar systems.
+- ⚙️ **Custom Cycles & Timezones:** Set custom monthly cycle start days (e.g., 1st of every month) and timezones (`Asia/Tehran`, `UTC`, `Asia/Dubai`, `Europe/London`, `America/New_York`, `Europe/Berlin`).
+- 📊 **Direct Excel (.xlsx) Delivery:** Generate monthly work log spreadsheets in-browser using SheetJS and receive them directly in your Telegram chat via Telegram Bot API (`sendDocument`).
+- 📝 **Session Notes:** Attach optional work descriptions or task notes to any completed session.
+- 🗑️ **Log Management:** Review monthly total work hours, delete individual entries, or clear entire monthly cycles with ease.
 
 ---
 
@@ -36,7 +36,7 @@ Most time-tracking tools require paid subscriptions, server maintenance, or comp
 - **Runtime:** Cloudflare Workers (JavaScript / ES Modules)
 - **Database:** Cloudflare KV (Key-Value Storage for user settings & session logs)
 - **Frontend:** Single-Page Application (SPA) built with Tailwind CSS, SheetJS (XLSX export), and Telegram Web App JS SDK.
-- **Bot API:** Telegram Bot API (`sendDocument` endpoint for Excel file delivery).
+- **Bot Integration:** Telegram Bot API (`sendDocument` endpoint).
 
 ---
 
@@ -47,13 +47,15 @@ Most time-tracking tools require paid subscriptions, server maintenance, or comp
 2. **Node.js** installed locally (for `wrangler` CLI).
 3. A Telegram Bot token from [@BotFather](https://t.me/BotFather).
 
+---
+
 ### Step 1: Clone the Repository
 ```bash
-git clone https://github.com/Akanaanpoor/Timex.git
+git clone [https://github.com/Akanaanpoor/Timex.git]
 cd worklog-pro
 ```
 
-### Step 2: Install Wrangler CLI & Login
+### Step 2: Install Wrangler CLI & Authenticate
 ```bash
 npm install -g wrangler
 wrangler login
@@ -64,7 +66,7 @@ Create a KV binding for storing user sessions and settings:
 ```bash
 npx wrangler kv:namespace create WORKTIME_KV
 ```
-Copy the generated `id` from the terminal output.
+> 📌 **Note:** Copy the generated `id` from the terminal output.
 
 ### Step 4: Configure `wrangler.toml`
 Create a `wrangler.toml` file in the project root directory:
@@ -87,16 +89,17 @@ BOT_TOKEN = "YOUR_TELEGRAM_BOT_TOKEN_HERE"
 npx wrangler deploy
 ```
 
-Once deployed, Cloudflare will provide a public URL (e.g., `https://worklog-pro.YOUR_SUBDOMAIN.workers.dev`).
+Once deployed, Cloudflare will provide a public Worker URL (e.g., `https://worklog-pro.YOUR_SUBDOMAIN.workers.dev`).
 
 ---
 
 ## 🤖 Connecting to Telegram
 
 1. Open Telegram and search for [@BotFather](https://t.me/BotFather).
-2. Use `/newapp` or `/setmenubutton` to link your bot to your deployed Worker URL:
-   - **Menu Button URL:** `https://worklog-pro.YOUR_SUBDOMAIN.workers.dev`
-3. Launch your bot on Telegram and open the Mini App!
+2. Send `/newapp` or select `/setmenubutton` to configure your bot.
+3. Set the Web App URL to your deployed Cloudflare Worker URL:
+   `https://worklog-pro.YOUR_SUBDOMAIN.workers.dev`
+4. Launch your bot on Telegram and start tracking your time!
 
 ---
 
