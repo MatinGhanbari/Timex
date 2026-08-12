@@ -534,7 +534,7 @@ var cycleInfo = getCycleInfo();
 document.getElementById('current-date-display').innerText = cycleInfo.dateStr;
 document.getElementById('current-month-name').innerText = cycleInfo.monthName;
 
-initMonthSelector();
+initMonthSelector(selectedMonthKey);
 renderLogs(currentLogs);
 
 if (data.status && data.status.active) {
@@ -564,7 +564,7 @@ await initData();
 switchTab('timer');
 }
 
-function initMonthSelector() {
+function initMonthSelector(selectedMonthKey) {
 var select = document.getElementById('month-select');
 select.innerHTML = '';
 var cycleInfo = getCycleInfo();
@@ -583,6 +583,14 @@ option.value = mKey;
 option.dataset.name = mName + '_' + y;
 option.innerText = mName + ' ' + y;
 select.appendChild(option);
+}
+
+var keyToSelect = selectedMonthKey || cycleInfo.monthKey;
+if (keyToSelect) {
+select.value = keyToSelect;
+if (!select.value && select.options.length > 0) {
+select.value = select.options[0].value;
+}
 }
 }
 
